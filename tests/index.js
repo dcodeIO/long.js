@@ -125,6 +125,19 @@ var tests = [
     assert.strictEqual(longVal.toNumber(), -1);
   },
 
+  function testCompareSignedAndUnsigned() {
+    var highUnsigned = Long.fromBits(0, 0x80000000, true);
+    assert.strictEqual(Long.ZERO.compare(Long.MAX_UNSIGNED_VALUE), -1);
+    assert.strictEqual(Long.MAX_UNSIGNED_VALUE.compare(Long.ZERO), 1);
+    assert.strictEqual(Long.MAX_VALUE.compare(highUnsigned), -1);
+    assert.strictEqual(highUnsigned.compare(Long.MAX_VALUE), 1);
+    assert.strictEqual(Long.NEG_ONE.compare(Long.UZERO), -1);
+    assert.strictEqual(Long.UZERO.compare(Long.NEG_ONE), 1);
+    assert.strictEqual(Long.ONE.compare(Long.UONE), 0);
+    assert.strictEqual(Long.ONE.compare(Long.UZERO), 1);
+    assert.strictEqual(Long.fromInt(-2).compare(Long.NEG_ONE), -1);
+  },
+
   function testUnsignedMaxSubMaxSigned() {
     var longVal = Long.MAX_UNSIGNED_VALUE.subtract(Long.MAX_VALUE).subtract(
       Long.ONE,
