@@ -873,7 +873,8 @@ LongPrototype.compare = function compare(other) {
   if (thisNeg && !otherNeg) return -1;
   if (!thisNeg && otherNeg) return 1;
   // At this point the sign bits are the same
-  if (!this.unsigned) return this.sub(other).isNegative() ? -1 : 1;
+  if (!this.unsigned && !other.unsigned)
+    return this.sub(other).isNegative() ? -1 : 1;
   // Both are positive if at least one is unsigned
   return other.high >>> 0 > this.high >>> 0 ||
     (other.high === this.high && other.low >>> 0 > this.low >>> 0)
