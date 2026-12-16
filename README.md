@@ -108,13 +108,13 @@ Replace `TAG` respectively `VERSION` with a [specific version](https://github.co
 - Long.**fromBits**(lowBits: `number`, highBits: `number`, unsigned?: `boolean`): `Long`<br />
   Returns a Long representing the 64 bit integer that comes by concatenating the given low and high bits. Each is assumed to use 32 bits.
 
-- Long.**fromBytes**(bytes: `number[]`, unsigned?: `boolean`, le?: `boolean`): `Long`<br />
+- Long.**fromBytes**(bytes: `ArrayLike<number>`, unsigned?: `boolean`, le?: `boolean`): `Long`<br />
   Creates a Long from its byte representation.
 
-- Long.**fromBytesLE**(bytes: `number[]`, unsigned?: `boolean`): `Long`<br />
+- Long.**fromBytesLE**(bytes: `ArrayLike<number>`, unsigned?: `boolean`): `Long`<br />
   Creates a Long from its little endian byte representation.
 
-- Long.**fromBytesBE**(bytes: `number[]`, unsigned?: `boolean`): `Long`<br />
+- Long.**fromBytesBE**(bytes: `ArrayLike<number>`, unsigned?: `boolean`): `Long`<br />
   Creates a Long from its big endian byte representation.
 
 - Long.**fromInt**(value: `number`, unsigned?: `boolean`): `Long`<br />

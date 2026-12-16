@@ -79,6 +79,15 @@ var tests = [
     );
   },
 
+  function testFromTypedBytes() {
+    var expected = Long.fromBits(0x01234567, 0x92345678, true);
+    var littleEndian = new Uint8Array(expected.toBytesLE());
+    var bigEndian = Buffer.from(expected.toBytesBE());
+    assert.deepEqual(Long.fromBytes(littleEndian, true, true), expected);
+    assert.deepEqual(Long.fromBytesLE(littleEndian, true), expected);
+    assert.deepEqual(Long.fromBytesBE(bigEndian, true), expected);
+  },
+
   function testUnsignedMinMax() {
     assert.strictEqual(Long.MIN_VALUE.toString(), "-9223372036854775808");
     assert.strictEqual(Long.MAX_VALUE.toString(), "9223372036854775807");

@@ -102,17 +102,21 @@ export declare class Long {
   /**
    * Creates a Long from its byte representation.
    */
-  static fromBytes(bytes: number[], unsigned?: boolean, le?: boolean): Long;
+  static fromBytes(
+    bytes: ArrayLike<number>,
+    unsigned?: boolean,
+    le?: boolean,
+  ): Long;
 
   /**
    * Creates a Long from its little endian byte representation.
    */
-  static fromBytesLE(bytes: number[], unsigned?: boolean): Long;
+  static fromBytesLE(bytes: ArrayLike<number>, unsigned?: boolean): Long;
 
   /**
    * Creates a Long from its big endian byte representation.
    */
-  static fromBytesBE(bytes: number[], unsigned?: boolean): Long;
+  static fromBytesBE(bytes: ArrayLike<number>, unsigned?: boolean): Long;
 
   /**
    * Tests if the specified object is a Long.
